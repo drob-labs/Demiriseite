@@ -1,0 +1,47 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '@/components/Icon.astro';
+import heroImage from '@/assets/hero.jpg';
+---
+
+<section aria-labelledby="hero-title" class="container-x pt-6 pb-[var(--section-y)] md:pt-10">
+  <div class="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+    <div class="flex flex-col justify-between gap-10 lg:py-6">
+      <p class="eyebrow fade-up" style="--i:0">
+        Trockenbau · Dämmung · Sanierung · Böden
+      </p>
+
+      <div class="flex flex-col gap-8">
+        <h1 id="hero-title" class="display h1 fade-up max-w-[11ch]" style="--i:1">
+          Alles aus einer&nbsp;Hand.
+        </h1>
+        <p class="lead fade-up max-w-[34rem] text-muted" style="--i:2">
+          Präziser Innenausbau für Neubau, Umbau und Renovierung – von der ersten Gipskartonplatte
+          bis zum fertigen Parkett.
+        </p>
+      </div>
+
+      <div class="fade-up flex flex-col gap-3 sm:flex-row sm:gap-4" style="--i:3">
+        <a href="#kontakt" class="btn btn-primary">
+          Angebot anfragen <Icon name="arrow" />
+        </a>
+        <a href="#referenzen" class="btn btn-secondary">
+          Referenzen
+        </a>
+      </div>
+    </div>
+
+    <div class="clip-reveal relative aspect-[4/5] bg-line lg:aspect-auto lg:min-h-[620px]">
+      <Picture
+        src={heroImage}
+        formats={['avif', 'webp']}
+        widths={[480, 720, 960, 1200, 1600]}
+        sizes="(min-width: 1024px) 48vw, 100vw"
+        alt="Wohnraum mit hellem Parkett im Fischgrätmuster"
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 size-full object-cover object-[50%_70%]"
+      />
+    </div>
+  </div>
+</section>

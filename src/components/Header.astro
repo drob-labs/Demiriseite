@@ -1,0 +1,138 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site } from '@/config/site';
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-transparent bg-ground transition-[border-color] duration-150 data-[scrolled]:border-line"
+>
+  <div class="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
+    <Logo />
+
+    <nav aria-label="Hauptnavigation" class="hidden lg:block">
+      <ul class="flex items-center gap-10">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="relative inline-flex min-h-11 items-center text-[15px] font-medium after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-150 hover:after:scale-x-100"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a
+      href={`tel:${site.phoneHref}`}
+      class="btn btn-secondary hidden min-h-12 px-6 text-[15px] lg:inline-flex"
+    >
+      <Icon name="phone" size={18} />
+      {site.phone}
+    </a>
+
+    <button
+      id="menu-open"
+      type="button"
+      class="-mr-2 inline-flex size-12 items-center justify-center lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Menü öffnen"
+    >
+      <Icon name="menu" size={26} />
+    </button>
+  </div>
+</header>
+
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-50 hidden flex-col bg-ground data-[open]:flex lg:!hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menü"
+>
+  <div class="container-x flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line">
+    <Logo />
+    <button
+      id="menu-close"
+      type="button"
+      class="-mr-2 inline-flex size-12 items-center justify-center"
+      aria-label="Menü schließen"
+    >
+      <Icon name="close" size={26} />
+    </button>
+  </div>
+  <nav
+    aria-label="Mobile Navigation"
+    class="container-x flex flex-1 flex-col justify-between overflow-y-auto py-10"
+  >
+    <ul class="flex flex-col">
+      {nav.map((item) => (
+        <li class="border-b border-line">
+          <a
+            href={item.href}
+            data-menu-link
+            class="display flex min-h-11 items-center justify-between py-5 text-[clamp(32px,9vw,48px)]"
+          >
+            {item.label}
+            <Icon name="arrow" size={28} class="text-accent" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a href={`tel:${site.phoneHref}`} class="btn btn-secondary mt-10 w-full">
+      <Icon name="phone" size={18} />
+      {site.phone}
+    </a>
+  </nav>
+</div>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const openBtn = document.getElementById('menu-open')!;
+  const closeBtn = document.getElementById('menu-close')!;
+
+  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 4);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    menu.toggleAttribute('data-open', open);
+    openBtn.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) closeBtn.focus();
+    else openBtn.focus({ preventScroll: true });
+  };
+
+  openBtn.addEventListener('click', () => setOpen(true));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  menu.querySelectorAll('[data-menu-link]').forEach((a) =>
+    a.addEventListener('click', () => {
+      menu.removeAttribute('data-open');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.documentElement.style.overflow = '';
+    }),
+  );
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+    if (e.key !== 'Tab') return;
+    // keep focus inside the overlay
+    const f = menu.querySelectorAll<HTMLElement>('a, button');
+    const first = f[0];
+    const last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches && menu.hasAttribute('data-open')) setOpen(false);
+  });
+</script>

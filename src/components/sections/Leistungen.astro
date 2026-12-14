@@ -1,0 +1,37 @@
+---
+import { services } from '@/config/site';
+---
+
+<section
+  id="leistungen"
+  aria-labelledby="leistungen-title"
+  class="section-y border-y border-line bg-surface"
+>
+  <div class="container-x">
+    <div class="mb-12 grid gap-6 md:mb-16 md:grid-cols-2 md:items-end">
+      <h2 id="leistungen-title" class="display h2">
+        Leistungen
+      </h2>
+      <p class="max-w-[30rem] text-[17px] leading-[1.65] text-muted md:justify-self-end">
+        Alle Gewerke des Innenausbaus aus einer Hand – ein Ansprechpartner, ein Zeitplan.
+      </p>
+    </div>
+
+    <ul class="grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s, i) => (
+        <li class="group flex flex-col gap-4 border-r border-b border-line p-8 transition-colors duration-150 hover:bg-ground md:min-h-[260px] md:p-10">
+          <span
+            class="font-display text-[15px] font-bold text-accent transition-transform duration-150 group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class="mt-auto font-display text-[26px] leading-[1.15] font-bold [font-stretch:105%]">
+            {s.title}
+          </h3>
+          <p class="text-[16px] leading-[1.6] text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

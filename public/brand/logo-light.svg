@@ -1,0 +1,74 @@
+<svg role="img" aria-label="Demiri Trockenbau" xmlns="http://www.w3.org/2000/svg" viewBox="88 186 1000 584" width="1000" height="584">
+<defs>
+  <linearGradient id="chromeL" x1="135" y1="520" x2="605" y2="200" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#1b1e21"/><stop offset=".18" stop-color="#4b525b"/><stop offset=".45" stop-color="#383e45"/>
+    <stop offset=".62" stop-color="#1a1d21"/><stop offset=".8" stop-color="#40464e"/><stop offset="1" stop-color="#26292e"/>
+  </linearGradient>
+  <linearGradient id="chromeR" x1="605" y1="200" x2="1040" y2="522" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#272b30"/><stop offset=".3" stop-color="#464c55"/><stop offset=".5" stop-color="#494f58"/>
+    <stop offset=".72" stop-color="#2e3339"/><stop offset=".88" stop-color="#121417"/><stop offset="1" stop-color="#2b2f35"/>
+  </linearGradient>
+  <linearGradient id="chim" x1="786" y1="258" x2="868" y2="330" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#454b53"/><stop offset=".5" stop-color="#30353b"/><stop offset="1" stop-color="#1c1f23"/>
+  </linearGradient>
+  <linearGradient id="blue" x1="0" y1="300" x2="0" y2="505" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#05c6f7"/><stop offset=".5" stop-color="#1b9ee6"/><stop offset="1" stop-color="#1565c8"/>
+  </linearGradient>
+  <linearGradient id="win" x1="0" y1="392" x2="0" y2="508" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#1fc0f5"/><stop offset=".5" stop-color="#0a9bf0"/><stop offset="1" stop-color="#0b6fde"/>
+  </linearGradient>
+  <linearGradient id="silver" x1="0" y1="538" x2="0" y2="687" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#343940"/><stop offset=".06" stop-color="#474d56"/><stop offset=".38" stop-color="#4b525b"/>
+    <stop offset=".52" stop-color="#343940"/><stop offset=".64" stop-color="#1a1c20"/><stop offset=".8" stop-color="#262a2f"/>
+    <stop offset=".96" stop-color="#474e56"/><stop offset="1" stop-color="#34393f"/>
+  </linearGradient>
+  <linearGradient id="tblue" x1="0" y1="708" x2="0" y2="766" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#2bb5ea"/><stop offset="1" stop-color="#1a8fd6"/>
+  </linearGradient>
+  <linearGradient id="lineL" x1="95" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#1e9bd6" stop-opacity="0"/><stop offset=".35" stop-color="#2aa6dc"/><stop offset="1" stop-color="#2aa6dc"/>
+  </linearGradient>
+  <linearGradient id="lineR" x1="945" y1="0" x2="1080" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#2aa6dc"/><stop offset=".65" stop-color="#2aa6dc"/><stop offset="1" stop-color="#1e9bd6" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="swoosh" x1="150" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#1a6fd0" stop-opacity="0"/><stop offset=".15" stop-color="#1f74d4"/>
+    <stop offset=".38" stop-color="#4fd0ea"/><stop offset=".7" stop-color="#1f74d4"/><stop offset="1" stop-color="#1a5fc0" stop-opacity="0"/>
+  </linearGradient>
+  
+</defs>
+
+
+<!-- chimney (behind roof) -->
+<rect x="786" y="258" width="82" height="130" fill="url(#chim)"/>
+
+<!-- silver roof -->
+<path fill="url(#chromeL)" d="M135 518 L200 497 L605 192 L605 271 L262 505 Z"/>
+<path fill="url(#chromeR)" d="M605 192 L1030 520 L944 507 L605 271 Z"/>
+
+<!-- blue inner roof -->
+<path fill="url(#blue)" d="M336 478 L603 301 L870 478 L603 337 Z"/>
+
+<!-- window -->
+<g fill="url(#win)">
+  <rect x="545" y="392" width="54" height="54"/><rect x="609" y="392" width="54" height="54"/>
+  <rect x="545" y="455" width="54" height="54"/><rect x="609" y="455" width="54" height="54"/>
+</g>
+
+<!-- DEMIRI -->
+<g fill="url(#silver)"><path fill-rule="evenodd" d="
+M98 538 H230 C276 538 304 572 304 612 C304 653 276 687 230 687 H98 Z
+M146 571 H222 C245 571 257 590 257 611 C257 633 245 650 222 650 H146 Z
+M323 538 H497 V569 H369 V591 H488 V623 H369 V650 H497 V687 H323 Z
+M516 687 V538 H566 L622 612 L681 538 H732 V687 H689 V600 L624 672 L560 600 V687 Z
+M756 538 H801 V687 H756 Z
+M826 687 V538 H950 C985 538 1007 560 1007 589 C1007 615 990 633 965 639 L1008 687 H952 L907 640 H871 V687 Z
+M871 571 H945 C958 571 964 579 964 586 C964 594 958 601 945 601 H871 Z
+M1027 538 H1072 V687 H1027 Z"/></g>
+
+<!-- TROCKENBAU with rules -->
+<rect x="95" y="736" width="133" height="7" fill="url(#lineL)"/>
+<rect x="945" y="736" width="135" height="7" fill="url(#lineR)"/>
+<g fill="url(#tblue)"><path transform="translate(264.26 764) scale(0.06694 -0.07580)" d="M331 0L331 553L26 553L26 687L788 687L788 553L483 553L483 0Z"/><path transform="translate(323.43 764) scale(0.06694 -0.07580)" d="M97 0L97 687L641 687Q714 687 760.5 657.5Q807 628 830 579.5Q853 531 853 472Q853 411 821.5 357.5Q790 304 724 274L870 0L699 0L573 245L249 245L249 0ZM249 371L599 371Q646 371 671.5 398.5Q697 426 697 469Q697 498 686 518.5Q675 539 653 549.5Q631 560 599 560L249 560Z"/><path transform="translate(389.70 764) scale(0.06694 -0.07580)" d="M509 -12Q372 -12 273 29.5Q174 71 120.5 150.5Q67 230 67 344Q67 458 120.5 537Q174 616 273 657.5Q372 699 509 699Q646 699 745 657.5Q844 616 897.5 537Q951 458 951 344Q951 230 897.5 150.5Q844 71 745 29.5Q646 -12 509 -12ZM509 115Q571 115 623 129Q675 143 713.5 170Q752 197 773.5 238Q795 279 795 333L795 356Q795 410 773.5 450.5Q752 491 713.5 518Q675 545 623 558.5Q571 572 509 572Q447 572 395 558.5Q343 545 304.5 518Q266 491 245 450.5Q224 410 224 356L224 333Q224 279 245 238Q266 197 304.5 170Q343 143 395 129Q447 115 509 115Z"/><path transform="translate(462.52 764) scale(0.06694 -0.07580)" d="M488 -12Q349 -12 255 28.5Q161 69 114 148.5Q67 228 67 344Q67 514 175 606.5Q283 699 487 699Q603 699 691.5 666Q780 633 829.5 571Q879 509 879 421L730 421Q730 471 699 504.5Q668 538 613 555Q558 572 484 572Q404 572 345.5 546.5Q287 521 255 473Q223 425 223 357L223 332Q223 263 255 214.5Q287 166 346 140.5Q405 115 485 115Q562 115 617.5 131.5Q673 148 703.5 181.5Q734 215 734 264L880 264Q880 178 831 116Q782 54 694 21Q606 -12 488 -12Z"/><path transform="translate(530.53 764) scale(0.06694 -0.07580)" d="M97 0L97 687L249 687L249 318L672 687L871 687L544 401L877 0L682 0L432 309L249 161L249 0Z"/><path transform="translate(595.92 764) scale(0.06694 -0.07580)" d="M97 0L97 687L792 687L792 560L249 560L249 413L732 413L732 286L249 286L249 127L800 127L800 0Z"/><path transform="translate(658.58 764) scale(0.06694 -0.07580)" d="M97 0L97 687L240 687L616 326Q629 315 647 296Q665 277 684.5 257Q704 237 718 221L726 221Q725 243 723.5 274.5Q722 306 722 326L722 687L868 687L868 0L728 0L351 365Q324 391 294.5 422.5Q265 454 247 473L240 473Q241 460 242 427.5Q243 395 243 353L243 0Z"/><path transform="translate(727.85 764) scale(0.06694 -0.07580)" d="M97 0L97 687L628 687Q683 687 726.5 665.5Q770 644 795 606Q820 568 820 517Q820 478 805 446Q790 414 764.5 392.5Q739 371 707 360L707 356Q745 348 775 325.5Q805 303 822 268.5Q839 234 839 189Q839 125 810.5 83Q782 41 734.5 20.5Q687 0 628 0ZM249 127L597 127Q635 127 659 146Q683 165 683 206Q683 230 673 248.5Q663 267 643 277Q623 287 591 287L249 287ZM249 411L579 411Q607 411 626 420.5Q645 430 655 447Q665 464 665 484Q665 522 643 541Q621 560 585 560L249 560Z"/><path transform="translate(792.45 764) scale(0.06694 -0.07580)" d="M24 0L368 687L540 687L884 0L717 0L652 133L245 133L180 0ZM305 256L592 256L512 424Q507 435 497.5 456.5Q488 478 478.5 500.5Q469 523 461.5 539.5Q454 556 453 557L445 557Q436 537 424.5 511Q413 485 402.5 461Q392 437 385 423Z"/><path transform="translate(856.90 764) scale(0.06694 -0.07580)" d="M472 -12Q343 -12 258.5 28Q174 68 132.5 141.5Q91 215 91 315L91 687L243 687L243 322Q243 223 302.5 169Q362 115 472 115Q582 115 641.5 169Q701 223 701 322L701 687L853 687L853 315Q853 215 811.5 141.5Q770 68 686 28Q602 -12 472 -12Z"/></g>
+
+</svg>

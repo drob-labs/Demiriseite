@@ -1,0 +1,36 @@
+---
+import { site } from '@/config/site';
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+const links = [
+  { label: 'Instagram', href: site.social.instagram, external: true },
+  { label: 'Impressum', href: '/impressum' },
+  { label: 'Datenschutz', href: '/datenschutz' },
+];
+---
+
+<footer class="border-t border-line">
+  <div class="container-x flex flex-col gap-4 py-8 text-[15px] text-muted sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-5">
+      <Logo class="h-10" height={40} />
+      <p>
+        © {year} {site.name}
+      </p>
+    </div>
+    <ul class="-mx-3 flex flex-wrap items-center">
+      {links.map((l, i) => (
+        <li class="flex items-center">
+          {i > 0 && <span aria-hidden="true">·</span>}
+          <a
+            href={l.href}
+            class="inline-flex min-h-11 items-center px-3 hover:text-ink hover:underline hover:underline-offset-4"
+            {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {l.label}
+            {l.external && <span class="sr-only"> (öffnet in neuem Tab)</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>

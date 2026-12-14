@@ -1,0 +1,299 @@
+---
+import Icon from '@/components/Icon.astro';
+import { site, inquiryTypes } from '@/config/site';
+
+const field =
+  'w-full border border-field bg-surface px-4 text-[16px] text-ink transition-colors duration-150 placeholder:text-muted/80 hover:border-muted focus:border-accent aria-[invalid=true]:border-danger';
+const label = 'mb-2 block text-[15px] font-semibold';
+const error = 'mt-2 hidden text-[14px] font-medium text-danger data-[show]:block';
+---
+
+<section id="kontakt" aria-labelledby="kontakt-title" class="section-y border-t border-line">
+  <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+    <div>
+      <h2 id="kontakt-title" class="display h2">
+        Kontakt
+      </h2>
+      <p class="mt-6 max-w-[28rem] text-[17px] leading-[1.65] text-muted">
+        Beschreiben Sie Ihr Vorhaben – wir melden uns zeitnah mit einem Termin zur Besichtigung.
+      </p>
+
+      <dl class="mt-10 border-t border-line">
+        <div class="border-b border-line py-5">
+          <dt class="text-[12px] font-semibold tracking-[0.2em] text-muted uppercase">Telefon</dt>
+          <dd class="mt-1 text-[18px] font-medium">
+            <a
+              href={`tel:${site.phoneHref}`}
+              class="inline-flex min-h-11 items-center hover:text-accent"
+            >
+              {site.phone}
+            </a>
+          </dd>
+        </div>
+        <div class="border-b border-line py-5">
+          <dt class="text-[12px] font-semibold tracking-[0.2em] text-muted uppercase">E-Mail</dt>
+          <dd class="mt-1 text-[18px] font-medium">
+            <a
+              href={`mailto:${site.email}`}
+              class="inline-flex min-h-11 items-center break-all hover:text-accent"
+            >
+              {site.email}
+            </a>
+          </dd>
+        </div>
+        <div class="border-b border-line py-5">
+          <dt class="text-[12px] font-semibold tracking-[0.2em] text-muted uppercase">
+            Einsatzgebiet
+          </dt>
+          <dd class="mt-1 text-[18px] font-medium">{site.region}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="border border-line bg-surface p-6 sm:p-10">
+      <form
+        id="contact-form"
+        action="/api/contact"
+        method="post"
+        novalidate
+        class="flex flex-col gap-6"
+      >
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="cf-name" class={label}>
+              Name
+            </label>
+            <input
+              id="cf-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              maxlength="120"
+              class:list={[field, 'min-h-[52px]']}
+              aria-describedby="cf-name-error"
+            />
+            <p id="cf-name-error" class={error} data-error-for="name"></p>
+          </div>
+          <div>
+            <label for="cf-email" class={label}>
+              E-Mail
+            </label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="200"
+              class:list={[field, 'min-h-[52px]']}
+              aria-describedby="cf-email-error"
+            />
+            <p id="cf-email-error" class={error} data-error-for="email"></p>
+          </div>
+        </div>
+
+        <div>
+          <label for="cf-phone" class={label}>
+            Telefon <span class="font-normal text-muted">(optional)</span>
+          </label>
+          <input
+            id="cf-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            maxlength="40"
+            class:list={[field, 'min-h-[52px]']}
+          />
+        </div>
+
+        <div>
+          <label for="cf-service" class={label}>
+            Leistung
+          </label>
+          <div class="relative">
+            <select
+              id="cf-service"
+              name="service"
+              required
+              class:list={[field, 'min-h-[52px] appearance-none pr-12']}
+              aria-describedby="cf-service-error"
+            >
+              <option value="" disabled selected>
+                Bitte auswählen
+              </option>
+              {inquiryTypes.map((t) => (
+                <option value={t}>{t}</option>
+              ))}
+            </select>
+            <svg
+              class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </div>
+          <p id="cf-service-error" class={error} data-error-for="service"></p>
+        </div>
+
+        <div>
+          <label for="cf-message" class={label}>
+            Nachricht
+          </label>
+          <textarea
+            id="cf-message"
+            name="message"
+            rows="6"
+            required
+            maxlength="5000"
+            class:list={[field, 'block resize-y py-3']}
+            aria-describedby="cf-message-error"
+          ></textarea>
+          <p id="cf-message-error" class={error} data-error-for="message"></p>
+        </div>
+
+        <!-- Honeypot: leave empty -->
+        <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+          <label for="cf-website">Website</label>
+          <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div>
+          <label class="flex cursor-pointer items-start gap-3 text-[15px] leading-[1.55]">
+            <input
+              type="checkbox"
+              name="privacy"
+              required
+              class="mt-[3px] size-5 shrink-0 cursor-pointer appearance-none border border-field bg-surface bg-center bg-no-repeat checked:border-accent checked:bg-accent checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22><path d=%22M5 12l5 5 9-10%22/></svg>')] aria-[invalid=true]:border-danger"
+              aria-describedby="cf-privacy-error"
+            />
+            <span>
+              Ich habe die{' '}
+              <a
+                href="/datenschutz"
+                class="font-medium underline underline-offset-4 hover:text-accent"
+              >
+                Datenschutzerklärung
+              </a>{' '}
+              gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.
+            </span>
+          </label>
+          <p id="cf-privacy-error" class={error} data-error-for="privacy"></p>
+        </div>
+
+        <button type="submit" class="btn btn-ink w-full disabled:cursor-wait disabled:opacity-70">
+          <span data-label>Anfrage senden</span>
+          <Icon name="arrow" />
+        </button>
+
+        <div
+          data-status
+          role="status"
+          aria-live="polite"
+          class="hidden border-l-4 px-5 py-4 text-[15px] data-[state=error]:block data-[state=error]:border-danger data-[state=error]:bg-danger/5 data-[state=success]:block data-[state=success]:border-success data-[state=success]:bg-success/5"
+        ></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ phone: site.phone }}>
+  const form = document.getElementById('contact-form');
+  const status = form.querySelector('[data-status]');
+  const submit = form.querySelector('button[type="submit"]');
+  const submitLabel = submit.querySelector('[data-label]');
+
+  // "Jetzt bewerben" etc. preselect the Leistung field
+  document.querySelectorAll('[data-inquiry]').forEach((el) =>
+    el.addEventListener('click', () => {
+      form.elements.namedItem('service').value = el.dataset.inquiry;
+    }),
+  );
+
+  const messages = {
+    name: (v) => (!v.trim() ? 'Bitte geben Sie Ihren Namen ein.' : ''),
+    email: (v) =>
+      !v.trim()
+        ? 'Bitte geben Sie Ihre E-Mail-Adresse ein.'
+        : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+          ? 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'
+          : '',
+    service: (v) => (!v ? 'Bitte wählen Sie eine Leistung aus.' : ''),
+    message: (v) =>
+      !v.trim()
+        ? 'Bitte beschreiben Sie kurz Ihr Vorhaben.'
+        : v.trim().length < 10
+          ? 'Bitte geben Sie etwas mehr Details an (mind. 10 Zeichen).'
+          : '',
+    privacy: (_, el) => (!el.checked ? 'Bitte stimmen Sie der Datenschutzerklärung zu.' : ''),
+  };
+
+  const validateField = (name) => {
+    const el = form.elements.namedItem(name);
+    const msg = messages[name](el.value, el);
+    const out = form.querySelector(`[data-error-for="${name}"]`);
+    out.textContent = msg;
+    out.toggleAttribute('data-show', !!msg);
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  };
+
+  const touched = new Set();
+  Object.keys(messages).forEach((name) => {
+    const el = form.elements.namedItem(name);
+    const evt = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'blur';
+    el.addEventListener(evt, () => {
+      touched.add(name);
+      validateField(name);
+    });
+    el.addEventListener('input', () => touched.has(name) && validateField(name));
+  });
+
+  const setStatus = (state, text) => {
+    status.dataset.state = state;
+    status.textContent = text;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const names = Object.keys(messages);
+    names.forEach((n) => touched.add(n));
+    const results = names.map(validateField);
+    if (results.includes(false)) {
+      form.elements.namedItem(names[results.indexOf(false)]).focus();
+      return;
+    }
+
+    submit.disabled = true;
+    submitLabel.textContent = 'Wird gesendet …';
+    setStatus('', '');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      touched.clear();
+      setStatus(
+        'success',
+        'Vielen Dank! Ihre Anfrage ist bei uns eingegangen. Wir melden uns zeitnah bei Ihnen.',
+      );
+    } catch {
+      setStatus(
+        'error',
+        `Ihre Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es später erneut oder rufen Sie uns an: ${phone}.`,
+      );
+    } finally {
+      submit.disabled = false;
+      submitLabel.textContent = 'Anfrage senden';
+    }
+  });
+</script>
