@@ -5,12 +5,16 @@ category: Sanierung
 order: 3
 stock: true
 cover: ../../assets/projects/sanierung/01.jpg
-coverAlt: Fertig sanierter, heller Raum mit großer Fensterfront und neuem Boden
+coverAlt: Fertig sanierter, minimalistischer Wohnraum mit Rundbogen und glatten Wänden
 images:
   - src: ../../assets/projects/sanierung/01.jpg
-    alt: Fertig sanierter, heller Raum mit großer Fensterfront und neuem Boden
+    alt: Fertig sanierter, minimalistischer Wohnraum mit Rundbogen und glatten Wänden
   - src: ../../assets/projects/sanierung/02.jpg
-    alt: Entkernter Raum vor der Sanierung
+    alt: Neu verputzter Treppenaufgang mit hellen Wandflächen
   - src: ../../assets/projects/sanierung/03.jpg
+    alt: Heller, sanierter Raum mit großer Fensterfront und neuem Boden
+  - src: ../../assets/projects/sanierung/04.jpg
+    alt: Entkernter Raum vor der Sanierung
+  - src: ../../assets/projects/sanierung/05.jpg
     alt: Rohbauzustand mit Baustützen während der Sanierung
 ---

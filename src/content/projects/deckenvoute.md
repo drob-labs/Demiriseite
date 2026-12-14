@@ -5,12 +5,14 @@ category: Trockenbau
 order: 2
 stock: true
 cover: ../../assets/projects/deckenvoute/01.jpg
-coverAlt: Runde Deckenvoute mit indirektem, weichem LED-Licht
+coverAlt: Geschwungene Trockenbaudecke mit Einbauleuchten über einer runden Wand
 images:
   - src: ../../assets/projects/deckenvoute/01.jpg
-    alt: Runde Deckenvoute mit indirektem, weichem LED-Licht
+    alt: Geschwungene Trockenbaudecke mit Einbauleuchten über einer runden Wand
   - src: ../../assets/projects/deckenvoute/02.jpg
-    alt: Abgehängte Decke mit linearen LED-Lichtfugen
+    alt: Runde Deckenvoute mit indirektem, weichem LED-Licht
   - src: ../../assets/projects/deckenvoute/03.jpg
-    alt: Weiße Deckenflächen und Kanten im Trockenbau
+    alt: Weißer Raum mit runden Deckenleuchten in der abgehängten Decke
+  - src: ../../assets/projects/deckenvoute/04.jpg
+    alt: Gerundete Trockenbauwand mit Einbauspot in der Decke
 ---

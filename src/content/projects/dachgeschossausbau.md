@@ -5,12 +5,12 @@ category: Parkett
 order: 1
 stock: true
 cover: ../../assets/projects/dachgeschoss/01.jpg
-coverAlt: Heller, ausgebauter Dachboden mit Dachschrägen, Treppengeländer und neuem Boden
+coverAlt: Ausgebautes Dachgeschoss mit Dachschräge, Holzbalken und Holzboden
 images:
   - src: ../../assets/projects/dachgeschoss/01.jpg
-    alt: Heller, ausgebauter Dachboden mit Dachschrägen, Treppengeländer und neuem Boden
+    alt: Ausgebautes Dachgeschoss mit Dachschräge, Holzbalken und Holzboden
   - src: ../../assets/projects/dachgeschoss/02.jpg
-    alt: Ausgebautes Dachgeschoss mit Einbauspots und Fenster in der Gaube
+    alt: Heller Raum unter dem Dach mit Eichenparkett und Holzbalken
   - src: ../../assets/projects/dachgeschoss/03.jpg
     alt: Heller Wohnraum mit Parkett im Fischgrätmuster
 ---
